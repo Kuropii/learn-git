@@ -1,4 +1,4 @@
-# Simple Menu Ordering System (no qty, no loop)
+# Menu Ordering System with Quantity (gemson branch)
 
 def show_menu():
     print("=== Welcome to Mark's Diner ===")
@@ -11,12 +11,27 @@ def main():
     show_menu()
     choice = input("Enter the number of your order: ")
 
-    if choice == "1":
-        print("You ordered Pork Picadillo. Total: ₱120")
-    elif choice == "2":
-        print("You ordered Chahan. Total: ₱150")
-    elif choice == "3":
-        print("You ordered Pesto Pasta. Total: ₱180")
+    if choice in ["1", "2", "3"]:
+        qty = input("Enter quantity: ")
+        try:
+            qty = int(qty)
+        except ValueError:
+            print("Invalid quantity. Defaulting to 1.")
+            qty = 1
+
+        if choice == "1":
+            price = 120
+            item = "Pork Picadillo"
+        elif choice == "2":
+            price = 150
+            item = "Chahan"
+        else:
+            price = 180
+            item = "Pesto Pasta"
+
+        total = price * qty
+        print(f"You ordered {qty} {item}(s). Total: ₱{total}")
+
     elif choice == "4":
         print("Thank you! Goodbye.")
     else:
